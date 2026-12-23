@@ -1,236 +1,790 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Fateh Muhammad — Front-End Web Developer portfolio">
-  <title>Fateh Muhammad | Front-End Developer</title>
+  <meta name="description" content="Fateh Muhammad - Web Developer Portfolio">
+  <title>Fateh Muhammad | Web Developer</title>
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+ <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <header class="header">
-    <nav class="nav container">
-      <a class="logo" href="#home"><span>F</span>ateh<span class="dot">.</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation"
-        aria-expanded="false"><span></span><span></span><span></span></button>
-      <div class="nav-links" id="navLinks">
-        <a class="nav-link active" href="#home">Home</a>
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#skills">Skills</a>
-        <a class="nav-link" href="#projects">Projects</a>
-        <a class="nav-link contact-nav" href="#contact">Contact <b>↗</b></a>
+
+  <!-- ================= HEADER ================= -->
+
+  <header>
+    <nav class="container">
+
+      <a href="#home" class="logo">
+        <span class="logo-bracket">&lt;</span>
+        <span class="logo-name">Fateh Muhammad</span>
+        <span class="logo-tag">/&gt;</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+
+        <div class="theme-toggle" aria-label="Choose website theme">
+
+          <button class="theme-btn active" data-theme-choice="dark" title="Dark Mode" aria-label="Dark Mode">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+
+          <button class="theme-btn" data-theme-choice="light" title="Light Mode" aria-label="Light Mode">
+            <i class="fa-solid fa-sun"></i>
+          </button>
+
+          <button class="theme-btn" data-theme-choice="nebula" title="Nebula Mode" aria-label="Nebula Mode">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </button>
+
+        </div>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false"
+          aria-controls="navLinks">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
       </div>
     </nav>
   </header>
 
-  <main>
-    <section class="hero container" id="home">
+
+  <!-- ================= HERO ================= -->
+
+  <section class="hero" id="home">
+
+    <div class="container hero-content">
+
       <div class="hero-text reveal">
-        <div class="availability"><i></i> Open to learning and opportunities</div>
-        <p class="eyebrow">HELLO, I'M FATEH MUHAMMAD</p>
-        <h1>Front-End Developer<br>building <span>modern web</span><br>experiences.</h1>
-        <p class="intro">I create clean, responsive and user-friendly websites using HTML5, CSS3 and JavaScript. I enjoy
-          turning ideas into simple and useful digital experiences.</p>
+
+        <span class="hero-label">
+          <i class="fa-solid fa-circle-check"></i>
+          Welcome to my portfolio
+        </span>
+
+        <h1>
+          Hi, I'm <span class="gradient-text">Fateh Muhammad</span>
+        </h1>
+
+        <h3>I'm a <span>Web Developer</span></h3>
+
+        <p>
+          I am a passionate web developer who enjoys creating
+          responsive, user-friendly and interactive websites
+          using modern web technologies.
+        </p>
+
         <div class="hero-buttons">
-          <a class="btn primary" href="#projects">View My Projects <span>↗</span></a>
-          <a class="btn secondary" href="#contact">Contact Me</a>
-        </div>
-        <div class="social-short">
-          <a href="https://github.com/fateh-muhammad-786" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/fateh-muhammad-533440330/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        </div>
-      </div>
-      <div class="hero-art reveal">
-        <div class="ring ring-one"></div>
-        <div class="ring ring-two"></div>
-        <div class="profile-card">
-          <div class="card-top"><span>MY PROFILE</span><span class="online">● AVAILABLE</span></div>
-          <div class="avatar"><img src="fateh-image.jpeg"></div>
-          <p class="role">FRONT-END WEB DEVELOPER</p>
-          <h2>Fateh Muhammad</h2>
-          <p class="tagline">Learning. Building. Improving.</p>
-          <div class="card-bottom"><span>HTML5 · CSS3 · JavaScript</span><span>✦</span></div>
-        </div>
-        <div class="floating f-one">&lt;/&gt; Clean Code</div>
-        <div class="floating f-two">✦ Responsive Design</div>
-      </div>
-      <a class="scroll-down" href="#about">SCROLL TO EXPLORE ↓</a>
-    </section>
 
-    <section class="section about-section" id="about">
-      <div class="container about-grid">
-        <div class="section-heading reveal">
-          <p class="eyebrow">ABOUT ME</p>
-          <h2>A little about<br><span>who I am.</span></h2>
-        </div>
-        <div class="about-copy reveal">
-          <p class="lead">I am a passionate Front-End Web Developer who loves creating websites that look good and work
-            smoothly.</p>
-          <p>I have been learning web development and building projects to improve my skills. I focus on responsive
-            layouts, clean code and easy-to-use interfaces. I am always ready to learn new things and take on new
-            challenges.</p>
-          <a class="inline-link" href="https://github.com/fateh-muhammad-786" target="_blank" rel="noopener">Visit my
-            GitHub profile ↗</a>
-        </div>
-      </div>
-    </section>
+          <a href="#projects" class="btn">
+            <i class="fa-solid fa-code"></i>
+            View My Projects
+          </a>
 
-    <section class="section container" id="skills">
-      <div class="section-heading centered reveal">
-        <p class="eyebrow">MY EXPERTISE</p>
-        <h2>Skills & <span>technologies.</span></h2>
-        <p class="section-subtitle">Technologies I use to create and improve web projects.</p>
-      </div>
-      <div class="skills-grid">
-        <article class="skill-card reveal">
-          <div class="skill-icon html">5</div>
-          <h3>HTML5</h3>
-          <p>Semantic structure and accessible web pages.</p>
-        </article>
-        <article class="skill-card reveal">
-          <div class="skill-icon css">✳</div>
-          <h3>CSS3</h3>
-          <p>Responsive layouts, Flexbox, Grid and animations.</p>
-        </article>
-        <article class="skill-card reveal">
-          <div class="skill-icon js">JS</div>
-          <h3>JavaScript</h3>
-          <p>DOM manipulation and interactive web features.</p>
-        </article>
-        <article class="skill-card reveal">
-          <div class="skill-icon firebase">✦</div>
-          <h3>Firebase</h3>
-          <p>Authentication and database fundamentals.</p>
-        </article>
-        <article class="skill-card reveal">
-          <div class="skill-icon git">⌘</div>
-          <h3>Git & GitHub</h3>
-          <p>Version control and hosting project repositories.</p>
-        </article>
-      </div>
-    </section>
+          <a href="#contact" class="btn btn-outline">
+            <i class="fa-brands fa-whatsapp"></i>
+            Contact Me
+          </a>
 
-    <section class="section projects-section" id="projects">
-      <div class="container">
-        <div class="projects-head reveal">
-          <div class="section-heading">
-            <p class="eyebrow">MY WORK</p>
-            <h2>Featured <span>projects.</span></h2>
-            <p class="section-subtitle left">Some of my practice projects and web applications. Explore the live version
-              or view the source code.</p>
-          </div>
-          <a class="inline-link all-repos" href="https://github.com/fateh-muhammad-786?tab=repositories" target="_blank"
-            rel="noopener">View all GitHub repositories ↗</a>
         </div>
-        <div class="filters" id="filters">
-          <button class="filter active" data-filter="all">All Projects</button>
-          <button class="filter" data-filter="javascript">JavaScript</button>
-          <button class="filter" data-filter="web">Web Design</button>
-          <button class="filter" data-filter="firebase">Firebase</button>
-        </div>
-        <div class="projects-grid" id="projectsGrid">
-          <article class="project-card reveal" data-category="javascript">
-            <div class="project-visual weather">☀<small>WEATHER APP</small></div>
-            <div class="project-info"><span class="project-type">JAVASCRIPT · 01</span>
-              <h3>Weather Checker</h3>
-              <p>A responsive weather application that displays weather information using an API.</p>
-              <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
-              <div class="project-links"><a href="https://fateh-muhammad-786.github.io/Weather-Checker/" target="_blank"
-                  rel="noopener">Live Demo ↗</a><a href="https://github.com/fateh-muhammad-786/Weather-Checker"
-                  target="_blank" rel="noopener">GitHub ↗</a></div>
-            </div>
-          </article>
-          <article class="project-card reveal" data-category="javascript">
-            <div class="project-visual clock">10:42<small>DIGITAL CLOCK</small></div>
-            <div class="project-info"><span class="project-type">JAVASCRIPT · 02</span>
-              <h3>Digital Clock</h3>
-              <p>A digital clock that displays the current time with a simple interface.</p>
-              <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
-              <div class="project-links"><a href="https://fateh-muhammad-786.github.io/digital-clock/" target="_blank"
-                  rel="noopener">Live Demo ↗</a><a href="https://github.com/Fateh-Muhammad-786/digital-clock"
-                  target="_blank" rel="noopener">GitHub ↗</a></div>
-            </div>
-          </article>
-         
-         
-          <article class="project-card reveal" data-category="firebase">
-            <div class="project-visual firebase-art">✓<small>USER AUTHENTICATION</small></div>
-            <div class="project-info"><span class="project-type">FIREBASE · 07</span>
-              <h3>Firebase Authentication</h3>
-              <p>A user authentication project built with Firebase and JavaScript.</p>
-              <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Firebase</span></div>
-              <div class="project-links"><a href="https://fateh-muhammad-786.github.io/Firebase-Authentication/"
-                  target="_blank" rel="noopener">Live Demo ↗</a><a
-                  href="https://github.com/fateh-muhammad-786/Firebase-Authentication" target="_blank"
-                  rel="noopener">GitHub ↗</a></div>
-            </div>
-          </article>
-          <article class="project-card reveal" data-category="javascript">
-            <div class="project-visual todo">✓<small>TASK MANAGER</small></div>
-            <div class="project-info"><span class="project-type">JAVASCRIPT · 08</span>
-              <h3>Todo List</h3>
-              <p>A simple task manager for adding and managing everyday tasks.</p>
-              <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Firebase</span></div>
-              <div class="project-links"><a href="https://fateh-muhammad-786.github.io/Todo-List/" target="_blank"
-                  rel="noopener">Live Demo ↗</a><a href="https://github.com/fateh-muhammad-786/Todo-List"
-                  target="_blank" rel="noopener">GitHub ↗</a></div>
-            </div>
-          </article>
-         
-          <article class="project-card reveal" data-category="javascript">
-            <div class="project-visual counter">+ 01 −<small>DIGITAL COUNTER</small></div>
-            <div class="project-info"><span class="project-type">JAVASCRIPT · 10</span>
-              <h3>Digital Counter App</h3>
-              <p>An interactive counter with controls to update the displayed number.</p>
-              <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
-              <div class="project-links"><a href="https://fateh-muhammad-786.github.io/Digital-Counter-App/"
-                  target="_blank" rel="noopener">Live Demo ↗</a><a
-                  href="https://github.com/fateh-muhammad-786/Digital-Counter-App" target="_blank" rel="noopener">GitHub
-                  ↗</a></div>
-            </div>
-          </article>
-         
-        </div>
-        <p class="repo-note">These are the repository links shared with me so far. You can add more projects later in
-          this section.</p>
-      </div>
-    </section>
 
-    <section class="section container contact-section" id="contact">
-      <div class="contact-box reveal">
-        <p class="eyebrow">LET'S CONNECT</p>
-        <h2>Have an idea?<br><span>Let's build it.</span></h2>
-        <p>Feel free to contact me for projects, collaboration or opportunities.</p>
-        <div class="contact-buttons">
-          <a class="btn primary" href="https://wa.me/923337988958" target="_blank" rel="noopener">WhatsApp: +92 333
-            7988958 ↗</a>
-          <a class="btn secondary" href="mailto:">Email Me</a>
-        </div>
         <div class="social-links">
-          <a href="https://github.com/fateh-muhammad-786" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/fateh-muhammad-533440330/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="https://www.facebook.com/fateh.muhammad.661620" target="_blank" rel="noopener">Facebook ↗</a>
-          <a href="https://wa.me/923337988958" target="_blank" rel="noopener">WhatsApp ↗</a>
+
+          <a href="https://github.com/fateh-muhammad-786" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+
+          <a href="https://www.linkedin.com/in/fateh-muhammad-533440330/" target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+
+          <a href="https://www.facebook.com/fateh.muhammad.661620" target="_blank" rel="noopener noreferrer"
+            aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+
+          <a href="https://wa.me/923337988958" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- PROFILE IMAGE -->
+
+      <div class="hero-image reveal">
+
+        <div class="profile-card">
+
+          <img src="fateh-image.jpeg" alt="Fateh Muhammad profile photo" onerror="this.style.display='none'">
+
+        </div>
+
+        <div class="image-note">
+          <i class="fa-solid fa-code gradient-text"></i>
+          Web Developer
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================= ABOUT ================= -->
+
+  <section class="section about" id="about">
+
+    <div class="container">
+
+      <div class="section-title reveal">
+        <h2>About <span>Me</span></h2>
+        <p>Get to know more about me</p>
+      </div>
+
+      <div class="about-content">
+
+        <div class="about-icon reveal">
+          <i class="fa-solid fa-laptop-code"></i>
+        </div>
+
+        <div class="about-text reveal">
+
+          <h3>
+            I'm <span class="gradient-text">Fateh Muhammad</span>
+          </h3>
+
+          <p>
+            I am learning web development and building practical
+            projects to improve my programming skills. I enjoy
+            turning ideas into clean and functional websites.
+          </p>
+
+          <p>
+            My focus is on writing clean code, learning new
+            technologies and creating responsive web experiences
+            that work across different devices.
+          </p>
+
+          <div class="about-details">
+
+            <div class="detail-item">
+              <i class="fa-solid fa-user"></i>
+              Name: Fateh Muhammad
+            </div>
+
+            <div class="detail-item">
+              <i class="fa-solid fa-laptop-code"></i>
+              Profession: Web Developer
+            </div>
+
+            <div class="detail-item">
+              <i class="fa-solid fa-code"></i>
+              Focus: Frontend Development
+            </div>
+
+            <div class="detail-item">
+              <i class="fa-solid fa-location-dot"></i>
+              Location: Pakistan
+            </div>
+
+          </div>
+
         </div>
       </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner"><a class="logo" href="#home"><span>F</span>ateh<span class="dot">.</span></a>
-      <p>Designed & built by Fateh Muhammad</p>
-      <p>© <span id="year"></span> All rights reserved.</p>
     </div>
+  </section>
+
+
+  <!-- ================= SKILLS ================= -->
+
+  <section class="section" id="skills">
+
+    <div class="container">
+
+      <div class="section-title reveal">
+        <h2>My <span>Skills</span></h2>
+        <p>Technologies and tools I work with</p>
+      </div>
+
+      <div class="skills-grid">
+
+        <div class="skill-card reveal">
+          <i class="fa-brands fa-html5 html-icon"></i>
+          <h3>HTML5</h3>
+          <p>Web Structure</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <i class="fa-brands fa-css3-alt css-icon"></i>
+          <h3>CSS3</h3>
+          <p>Styling & Design</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <i class="fa-brands fa-js js-icon"></i>
+          <h3>JavaScript</h3>
+          <p>Web Interactivity</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <i class="fa-brands fa-bootstrap bootstrap-icon"></i>
+          <h3>Bootstrap</h3>
+          <p>Responsive Layouts</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <i class="fa-solid fa-fire firebase-icon"></i>
+          <h3>Firebase</h3>
+          <p>Authentication & Database</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <i class="fa-brands fa-github github-icon"></i>
+          <h3>GitHub</h3>
+          <p>Version Control</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <i class="fa-solid fa-mobile-screen-button responsive-icon"></i>
+          <h3>Responsive Design</h3>
+          <p>Mobile Friendly Websites</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <i class="fa-solid fa-code code-icon"></i>
+          <h3>Problem Solving</h3>
+          <p>Logical Thinking</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= PROJECTS ================= -->
+
+  <section class="section projects" id="projects">
+
+    <div class="container">
+
+      <div class="section-title reveal">
+        <h2>My <span>Projects</span></h2>
+        <p>Explore my eight web development projects</p>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- PROJECT 1: WEATHER CHECKER -->
+
+        <div class="project-card reveal">
+
+          <div class="project-top">
+            <i class="fa-solid fa-cloud-sun"></i>
+          </div>
+
+          <div class="project-info">
+
+            <h3>Weather Checker</h3>
+
+            <p>
+              A weather application that allows users to check
+              weather information through a simple interface.
+            </p>
+
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>API</span>
+            </div>
+
+            <div class="project-actions">
+
+              <a class="live-link" href="https://fateh-muhammad-786.github.io/Weather-Checker/" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-solid fa-eye"></i>
+                Live Preview
+              </a>
+
+              <a class="repo-link" href="https://github.com/Fateh-Muhammad-786/Weather-Checker" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i>
+                Repository
+              </a>
+
+            </div>
+          </div>
+        </div>
+
+
+        <!-- PROJECT 2: CALCULATOR -->
+
+        <div class="project-card reveal">
+
+          <div class="project-top">
+            <i class="fa-solid fa-calculator"></i>
+          </div>
+
+          <div class="project-info">
+
+            <h3>Calculator</h3>
+
+            <p>
+              A calculator application that performs basic
+              mathematical operations with an easy interface.
+            </p>
+
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+
+            <div class="project-actions">
+
+              <a class="live-link" href="https://fateh-muhammad-786.github.io/calculator/" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-solid fa-eye"></i>
+                Live Preview
+              </a>
+
+              <a class="repo-link" href="https://github.com/Fateh-Muhammad-786/Calculator" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i>
+                Repository
+              </a>
+
+            </div>
+          </div>
+        </div>
+
+
+        <!-- PROJECT 3: REAL-TIME DIGITAL CLOCK -->
+
+        <div class="project-card reveal">
+
+          <div class="project-top">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+
+          <div class="project-info">
+
+            <h3>Real-Time Digital Clock</h3>
+
+            <p>
+              A digital clock that displays the current time
+              and updates automatically in real time.
+            </p>
+
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+
+            <div class="project-actions">
+
+              <a class="live-link" href="https://fateh-muhammad-786.github.io/Real-Time-Digital-Clock/" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-solid fa-eye"></i>
+                Live Preview
+              </a>
+
+              <a class="repo-link" href="https://github.com/Fateh-Muhammad-786/Real-Time-Digital-Clock" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i>
+                Repository
+              </a>
+
+            </div>
+          </div>
+        </div>
+
+
+        <!-- PROJECT 4: FIREBASE AUTHENTICATION -->
+
+        <div class="project-card reveal">
+
+          <div class="project-top">
+            <i class="fa-solid fa-fire"></i>
+          </div>
+
+          <div class="project-info">
+
+            <h3>Firebase Authentication</h3>
+
+            <p>
+              A user authentication project featuring
+              registration and login functionality with Firebase.
+            </p>
+
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>Firebase</span>
+            </div>
+
+            <div class="project-actions">
+
+              <a class="live-link" href="https://fateh-muhammad-786.github.io/Firebase-Authentication/" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-solid fa-eye"></i>
+                Live Preview
+              </a>
+
+              <a class="repo-link" href="https://github.com/Fateh-Muhammad-786/Firebase-Authentication" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i>
+                Repository
+              </a>
+
+            </div>
+          </div>
+        </div>
+
+
+        <!-- PROJECT 5: TODO LIST -->
+
+        <div class="project-card reveal">
+
+          <div class="project-top">
+            <i class="fa-solid fa-list-check"></i>
+          </div>
+
+          <div class="project-info">
+
+            <h3>To-Do List</h3>
+
+            <p>
+              A task management application to add, manage
+              and organize daily tasks easily.
+            </p>
+
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>Local Storage</span>
+            </div>
+
+            <div class="project-actions">
+
+              <a class="live-link" href="https://fateh-muhammad-786.github.io/Todo-List/" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-solid fa-eye"></i>
+                Live Preview
+              </a>
+
+              <a class="repo-link" href="https://github.com/Fateh-Muhammad-786/Todo-List" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i>
+                Repository
+              </a>
+
+            </div>
+          </div>
+        </div>
+
+
+        <!-- PROJECT 6: BMI HEALTH CALCULATOR -->
+
+        <div class="project-card reveal">
+
+          <div class="project-top">
+            <i class="fa-solid fa-heart-pulse"></i>
+          </div>
+
+          <div class="project-info">
+
+            <h3>BMI Health Calculator</h3>
+
+            <p>
+              A BMI calculator that calculates Body Mass Index
+              using the entered height and weight values.
+            </p>
+
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+
+            <div class="project-actions">
+
+              <a class="live-link" href="https://fateh-muhammad-786.github.io/BMI-Health-Calculator/" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-solid fa-eye"></i>
+                Live Preview
+              </a>
+
+              <a class="repo-link" href="https://github.com/Fateh-Muhammad-786/BMI-Health-Calculator" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i>
+                Repository
+              </a>
+
+            </div>
+          </div>
+        </div>
+
+
+        <!-- PROJECT 7: SIMPLE CALCULATOR -->
+
+        <div class="project-card reveal">
+
+          <div class="project-top">
+            <i class="fa-solid fa-square-root-variable"></i>
+          </div>
+
+          <div class="project-info">
+
+            <h3>Simple Calculator</h3>
+
+            <p>
+              A simple calculator that performs arithmetic
+              calculations using an interactive interface.
+            </p>
+
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+
+            <div class="project-actions">
+
+              <a class="live-link" href="https://fateh-muhammad-786.github.io/Simple-Calculator/" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-solid fa-eye"></i>
+                Live Preview
+              </a>
+
+              <a class="repo-link" href="https://github.com/Fateh-Muhammad-786/Simple-Calculator" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i>
+                Repository
+              </a>
+
+            </div>
+          </div>
+        </div>
+
+
+        <!-- PROJECT 8: DIGITAL COUNTER APP -->
+
+        <div class="project-card reveal">
+
+          <div class="project-top">
+            <i class="fa-solid fa-arrow-up-1-9"></i>
+          </div>
+
+          <div class="project-info">
+
+            <h3>Digital Counter App</h3>
+
+            <p>
+              An interactive counter application that allows
+              users to increase, decrease and reset values.
+            </p>
+
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+
+            <div class="project-actions">
+
+              <a class="live-link" href="https://fateh-muhammad-786.github.io/Digital-Counter-App/" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-solid fa-eye"></i>
+                Live Preview
+              </a>
+
+              <a class="repo-link" href="https://github.com/Fateh-Muhammad-786/Digital-Counter-App" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i>
+                Repository
+              </a>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= CONTACT ================= -->
+
+  <section class="section" id="contact">
+
+    <div class="container">
+
+      <div class="section-title reveal">
+        <h2>Contact <span>Me</span></h2>
+        <p>Let's connect and discuss your ideas</p>
+      </div>
+
+      <div class="contact-content">
+
+        <div class="contact-info reveal">
+
+          <h3>Let's Work Together</h3>
+
+          <p>
+            Have a project idea or want to get in touch?
+            You can contact me directly through WhatsApp.
+            I would be happy to hear from you.
+          </p>
+
+          <div class="contact-item">
+            <i class="fa-brands fa-whatsapp"></i>
+            <div>
+              <h4>WhatsApp</h4>
+              <span>+92 333 7988958</span>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <h4>Email</h4>
+              <span>fatehmuhammad786786786@mail.com</span>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <i class="fa-brands fa-github"></i>
+            <div>
+              <h4>GitHub</h4>
+              <span>fateh-muhammad-786</span>
+            </div>
+          </div>
+
+
+          <!-- ONLY WHATSAPP CONTACT -->
+
+          <div class="contact-options">
+
+            <a class="contact-option"
+              href="https://wa.me/923337988958?text=Assalam-o-Alaikum%20Fateh%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20contact%20you."
+              target="_blank" rel="noopener noreferrer">
+
+              <i class="fa-brands fa-whatsapp"></i>
+
+              <div>
+                <strong>Contact Me on WhatsApp</strong>
+                <small>Click here to start a WhatsApp conversation</small>
+              </div>
+
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- WHATSAPP MESSAGE FORM -->
+
+        <form class="contact-form" id="contactForm">
+
+          <h3>Send Me a Message</h3>
+
+          <p class="form-description">
+            Fill in your details and send your message directly to my WhatsApp.
+          </p>
+
+          <div class="form-group">
+            <input type="text" id="name" placeholder="Your Name" required>
+          </div>
+
+          <div class="form-group">
+            <input type="email" id="email" placeholder="Your Email Address" required>
+          </div>
+
+          <div class="form-group">
+            <input type="text" id="subject" placeholder="Subject" required>
+          </div>
+
+          <div class="form-group">
+            <textarea id="message" placeholder="Write your message..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn whatsapp-btn">
+
+            <i class="fa-brands fa-whatsapp"></i>
+            Send Message on WhatsApp
+
+          </button>
+
+          <p class="form-note">
+            WhatsApp will open with your prepared message.
+            Review it and press Send to contact me.
+          </p>
+
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer>
+
+    <div class="container">
+
+      <a href="#home" class="footer-logo">
+        <span class="logo-bracket">&lt;</span>
+        <span class="logo-name">Fateh Muhammad</span>
+        <span class="logo-tag">/&gt;</span>
+      </a>
+
+      <p>
+        Copyright &copy; <span id="year"></span>
+        <span>Fateh Muhammad</span>.
+        All Rights Reserved.
+      </p>
+
+    </div>
+
   </footer>
-  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
-  <script src="script.js"></script>
+
+
+  <!-- BACK TO TOP -->
+
+  <button class="back-top" id="backTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+ <script src="script.js"></script>
 </body>
 
 </html>

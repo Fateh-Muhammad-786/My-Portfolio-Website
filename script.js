@@ -1,67 +1,236 @@
-// Mobile navigation
-const menuToggle = document.getElementById('menuToggle');
-const navLinks = document.getElementById('navLinks');
 
-menuToggle.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', String(isOpen));
-});
+    // =========================
+    // 1. THEME SWITCHER
+    // =========================
 
-document.querySelectorAll('.nav-link').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-  });
-});
+    const themeButtons = document.querySelectorAll(".theme-btn");
+    const htmlElement = document.documentElement;
 
-// Filter projects
-const filterButtons = document.querySelectorAll('.filter');
-const projectCards = document.querySelectorAll('.project-card');
+    const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
 
-filterButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    filterButtons.forEach(item => item.classList.remove('active'));
-    button.classList.add('active');
+    htmlElement.setAttribute("data-theme", savedTheme);
 
-    const selected = button.dataset.filter;
-    projectCards.forEach(card => {
-      const matches = selected === 'all' || card.dataset.category === selected;
-      card.hidden = !matches;
+    themeButtons.forEach(button => {
+
+      button.classList.toggle(
+        "active",
+        button.dataset.themeChoice === savedTheme
+      );
+
+      button.addEventListener("click", () => {
+
+        const selectedTheme = button.dataset.themeChoice;
+
+        htmlElement.setAttribute("data-theme", selectedTheme);
+
+        localStorage.setItem("portfolio-theme", selectedTheme);
+
+        themeButtons.forEach(btn => {
+          btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+      });
+
     });
-  });
-});
 
-// Reveal elements while scrolling
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
+
+    // =========================
+    // 2. MOBILE MENU
+    // =========================
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+
+      navLinks.classList.toggle("open");
+
+      const isOpen = navLinks.classList.contains("open");
+
+      menuBtn.setAttribute("aria-expanded", isOpen);
+
+      menuBtn.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+
+    });
+
+
+    // Close menu after clicking a link
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        navLinks.classList.remove("open");
+
+        menuBtn.setAttribute("aria-expanded", "false");
+
+        menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
+      });
+
+    });
+
+
+    // =========================
+    // 3. REVEAL ANIMATION
+    // =========================
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+
+      const observer = new IntersectionObserver((entries, obs) => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            obs.unobserve(entry.target);
+
+          }
+
+        });
+
+      }, {
+        threshold: 0.12
+      });
+
+      revealElements.forEach(element => {
+        observer.observe(element);
+      });
+
+    } else {
+
+      revealElements.forEach(element => {
+        element.classList.add("visible");
+      });
+
     }
-  });
-}, { threshold: 0.12 });
 
-document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
 
-// Active navigation link
-const sections = document.querySelectorAll('main section[id]');
-const navItems = document.querySelectorAll('.nav-link');
+    // =========================
+    // 4. BACK TO TOP
+    // =========================
 
-window.addEventListener('scroll', () => {
-  let currentSection = 'home';
-  sections.forEach(section => {
-    if (window.scrollY >= section.offsetTop - 150) currentSection = section.id;
-  });
+    const backTop = document.getElementById("backTop");
 
-  navItems.forEach(link => {
-    link.classList.toggle('active', link.getAttribute('href') === `#${currentSection}`);
-  });
+    window.addEventListener("scroll", () => {
 
-  document.getElementById('backTop').classList.toggle('show', window.scrollY > 450);
-});
+      if (window.scrollY > 350) {
+        backTop.classList.add("show");
+      } else {
+        backTop.classList.remove("show");
+      }
 
-document.getElementById('backTop').addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+    });
 
-document.getElementById('year').textContent = new Date().getFullYear();
+    backTop.addEventListener("click", () => {
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    });
+
+
+    // =========================
+    // 5. ACTIVE NAV LINK
+    // =========================
+
+    const sections = document.querySelectorAll("section[id]");
+    const navItems = document.querySelectorAll(".nav-links a");
+
+    window.addEventListener("scroll", () => {
+
+      let currentSection = "";
+
+      sections.forEach(section => {
+
+        const sectionTop = section.offsetTop - 130;
+        const sectionBottom = sectionTop + section.offsetHeight;
+
+        if (
+          window.scrollY >= sectionTop &&
+          window.scrollY < sectionBottom
+        ) {
+          currentSection = section.getAttribute("id");
+        }
+
+      });
+
+      navItems.forEach(link => {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + currentSection) {
+          link.classList.add("active");
+        }
+
+      });
+
+    });
+
+
+    // =========================
+    // 6. WHATSAPP CONTACT FORM
+    // =========================
+
+    const contactForm = document.getElementById("contactForm");
+
+    contactForm.addEventListener("submit", (event) => {
+
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      // Your WhatsApp number
+      const whatsappNumber = "923337988958";
+
+      // Prepare WhatsApp message
+      const messageText =
+        "Assalam-o-Alaikum Fateh Muhammad!" + "\n\n" +
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n" +
+        "Subject: " + subject + "\n\n" +
+        "Message:\n" + message;
+
+      // Encode message for URL
+      const whatsappURL =
+        "https://wa.me/" + whatsappNumber +
+        "?text=" + encodeURIComponent(messageText);
+
+      // Open WhatsApp
+      const whatsappWindow = window.open(
+        whatsappURL,
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+      // Fallback if popup is blocked
+      if (!whatsappWindow) {
+        window.location.href = whatsappURL;
+      }
+
+    });
+
+
+    // =========================
+    // 7. COPYRIGHT YEAR
+    // =========================
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+
+
+ 
