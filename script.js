@@ -3,6 +3,8 @@
     // 1. THEME SWITCHER
     // =========================
 
+    document.addEventListener("DOMContentLoaded", () => {
+
     const themeButtons = document.querySelectorAll(".theme-btn");
     const htmlElement = document.documentElement;
 
@@ -230,7 +232,7 @@
 
     document.getElementById("year").textContent =
       new Date().getFullYear();
-
+})
 
 
  
